@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopFlow | Overview</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,600&family=Outfit:wght@340;420;520&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body class="min-h-screen bg-ivory font-sans text-ink">
+    <div class="min-h-screen lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+
+        <!-- ==============================
+             SIDEBAR
+        =============================== -->
+
+        <aside class="bg-ink text-ivory lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+
+            <!-- LOGO -->
+            <div class="flex items-center justify-between px-5 py-5 lg:px-6 lg:pt-8">
+                <a href="dashboard.html" class="flex items-center gap-3">
+                    <span class="grid size-9 place-items-center rounded-full bg-sage font-serif text-base text-ivory">
+                        S
+                    </span>
+
+                    <span>
+                        <span class="block font-serif text-xl leading-none tracking-tight">
+                            ShopFlow
+                        </span>
+                        <span class="mt-1 block text-xs text-ivory/60">
+                            Provisions desk
+                        </span>
+                    </span>
+                </a>
+
+                <!-- Mobile menu indicator -->
+                <span class="text-xs text-ivory/50 lg:hidden">
+                    Store admin
+                </span>
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="grid grid-cols-4 gap-1 px-2 pb-4
+                    lg:mt-8 lg:flex lg:flex-col lg:gap-1 lg:px-4" aria-label="Main navigation">
+
+                <!-- Dashboard -->
+                <a href="dashboard.html" class="flex min-w-0 items-center justify-center rounded-xl
+                      px-1 py-3 text-center text-xs text-ivory/80
+                      transition hover:bg-ivory/10
+                      lg:justify-start lg:gap-3 lg:rounded-2xl lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                    </svg>
+
+                    Dashboard
+                </a>
+
+                <!-- Overview -->
+                <a href="index.html" aria-current="page" class="flex min-w-0 items-center justify-center rounded-xl
+                      bg-ivory px-1 py-3 text-center text-xs text-ink
+                      lg:justify-start lg:gap-3 lg:rounded-2xl lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <path d="M3.5 10.5 12 4l8.5 6.5" />
+                        <path d="M5.5 9.5V20h13V9.5" />
+                        <path d="M9 20v-6h6v6" />
+                    </svg>
+
+                    Overview
+                </a>
+
+                <!-- Products -->
+                <a href="products.html" class="flex min-w-0 items-center justify-center rounded-xl
+                      px-1 py-3 text-center text-xs text-ivory/80
+                      transition hover:bg-ivory/10
+                      lg:justify-start lg:gap-3 lg:rounded-2xl lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linejoin="round">
+                        <path d="M4 8.5 12 4.5l8 4-8 4-8-4Z" />
+                        <path d="M4 8.5V16l8 4 8-4V8.5" />
+                        <path d="M12 12.5V20" />
+                    </svg>
+
+                    Products
+                </a>
+
+                <!-- Orders -->
+                <a href="orders.html" class="flex min-w-0 items-center justify-center rounded-xl
+                      px-1 py-3 text-center text-xs text-ivory/80
+                      transition hover:bg-ivory/10
+                      lg:justify-start lg:gap-3 lg:rounded-2xl lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linejoin="round">
+                        <path d="M7 3.5h10V20l-2.2-1.4-2.3 1.4-2.3-1.4L8 20l-1-0.8V3.5Z" />
+                        <path d="M9.5 8h5M9.5 12h5" />
+                    </svg>
+
+                    Orders
+                </a>
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="mt-auto hidden px-7 pb-8 lg:block">
+                <div class="border-t border-ivory/10 pt-5">
+                    <p class="text-xs leading-relaxed text-ivory/50">
+                        Catalog, stock, and orders for a single shop counter.
+                    </p>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- ==============================
+             MAIN CONTENT
+        =============================== -->
+
+        <main class="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+
+            <!-- Overview Header -->
+            <section aria-labelledby="overview-title">
+
+                <header class="max-w-xl">
+
+                    <p class="text-xs uppercase tracking-[0.18em] text-ink/45">
+                        15 December 2026
+                    </p>
+
+                    <h1 id="overview-title" class="mt-2 font-serif text-4xl tracking-tight">
+
+                        The shop today
+
+                    </h1>
+
+                    <p class="mt-3 text-sm leading-relaxed text-ink/60">
+                        A quiet count of what is on the shelf, what sold,
+                        and what needs restocking.
+                    </p>
+
+                </header>
+
+
+                <!-- ==============================
+                     STATISTICS CARDS
+                =============================== -->
+
+                <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-6">
+
+                    <!-- Products -->
+                    <article class="rounded-3xl border border-ink/10 bg-paper px-4 py-5 sm:px-5 lg:col-span-2">
+
+                        <h2 class="text-xs uppercase tracking-[0.16em] text-ink/45">
+                            Products
+                        </h2>
+
+                        <p id="stat-products" class="mt-4 font-serif text-4xl tabular-nums tracking-tight">
+
+                            8
+
+                        </p>
+
+                        <p class="mt-2 text-sm text-ink/55">
+                            In the catalog
+                        </p>
+
+                    </article>
+
+
+                    <!-- Inventory -->
+                    <article class="rounded-3xl border border-ink/10 bg-paper px-4 py-5 sm:px-5 lg:col-span-2">
+
+                        <h2 class="text-xs uppercase tracking-[0.16em] text-ink/45">
+                            Inventory
+                        </h2>
+
+                        <p id="stat-inventory" class="mt-4 font-serif text-4xl tabular-nums tracking-tight">
+
+                            $1,703.40
+
+                        </p>
+
+                        <p class="mt-2 text-sm text-ink/55">
+                            Value on hand
+                        </p>
+
+                    </article>
+
+
+                    <!-- Orders -->
+                    <article class="rounded-3xl border border-ink/10 bg-paper px-4 py-5 sm:px-5">
+
+                        <h2 class="text-xs uppercase tracking-[0.16em] text-ink/45">
+                            Orders
+                        </h2>
+
+                        <p id="stat-orders" class="mt-4 font-serif text-4xl tabular-nums tracking-tight">
+
+                            4
+
+                        </p>
+
+                        <p class="mt-2 text-sm text-ink/55">
+                            Placed today
+                        </p>
+
+                    </article>
+
+
+                    <!-- Revenue -->
+                    <article class="rounded-3xl border border-ink/10 bg-paper px-4 py-5 sm:px-5">
+
+                        <h2 class="text-xs uppercase tracking-[0.16em] text-ink/45">
+                            Revenue
+                        </h2>
+
+                        <p id="stat-revenue" class="mt-4 font-serif text-4xl tabular-nums tracking-tight">
+
+                            $51.30
+
+                        </p>
+
+                        <p class="mt-2 text-sm text-ink/55">
+                            Completed orders
+                        </p>
+
+                    </article>
+
+
+                    <!-- Low Stock -->
+                    <article class="rounded-3xl border border-sage/30 bg-paper px-4 py-5 sm:px-5">
+
+                        <h2 class="text-xs uppercase tracking-[0.16em] text-sage">
+                            Low stock
+                        </h2>
+
+                        <p id="stat-low" class="mt-4 font-serif text-4xl tabular-nums tracking-tight text-sage">
+
+                            3
+
+                        </p>
+
+                        <p class="mt-2 text-sm text-ink/55">
+                            At or below 5
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ==============================
+                     RECENT ORDERS & LOW STOCK
+                =============================== -->
+
+                <div class="mt-6 grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(14rem,0.7fr)]">
+
+
+                    <!-- Recent Orders -->
+                    <!-- Recent Orders -->
+                    <section class="min-w-0 rounded-3xl border border-ink/10 bg-paper p-4 sm:p-6">
+
+                        <!-- Header -->
+                        <div class="flex items-baseline justify-between gap-3">
+
+                            <h2 class="font-serif text-2xl tracking-tight">
+                                Recent orders
+                            </h2>
+
+                            <p class="shrink-0 text-sm text-ink/50">
+                                4 today
+                            </p>
+
+                        </div>
+
+
+                        <!-- =================================
+                         MOBILE UI: ORDER CARDS
+                    ================================== -->
+
+                        <div class="mt-4 space-y-3 md:hidden">
+
+                            <!-- Order 1 -->
+                            <article class="rounded-2xl border border-ink/10 p-3">
+
+                                <div class="flex items-center justify-between gap-2">
+
+                                    <span class="font-medium text-sm">
+                                        SF-1048
+                                    </span>
+
+                                    <span class="rounded-full bg-sage/10 px-2.5 py-1 text-xs text-sage">
+                                        Completed
+                                    </span>
+
+                                </div>
+
+                                <div class="mt-3 flex items-center justify-between">
+
+                                    <div>
+                                        <p class="text-xs text-ink/45">Channel</p>
+                                        <p class="mt-1 text-sm text-ink/70">Counter</p>
+                                    </div>
+
+                                    <div class="text-right">
+                                        <p class="text-xs text-ink/45">Total</p>
+                                        <p class="mt-1 text-sm font-medium tabular-nums">
+                                            $34.00
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- Order 2 -->
+                            <article class="rounded-2xl border border-ink/10 p-3">
+
+                                <div class="flex items-center justify-between gap-2">
+
+                                    <span class="font-medium text-sm">
+                                        SF-1047
+                                    </span>
+
+                                    <span class="rounded-full bg-sage/10 px-2.5 py-1 text-xs text-sage">
+                                        Completed
+                                    </span>
+
+                                </div>
+
+                                <div class="mt-3 flex items-center justify-between">
+
+                                    <div>
+                                        <p class="text-xs text-ink/45">Channel</p>
+                                        <p class="mt-1 text-sm text-ink/70">Pickup</p>
+                                    </div>
+
+                                    <div class="text-right">
+                                        <p class="text-xs text-ink/45">Total</p>
+                                        <p class="mt-1 text-sm font-medium tabular-nums">
+                                            $17.30
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- Order 3 -->
+                            <article class="rounded-2xl border border-ink/10 p-3">
+
+                                <div class="flex items-center justify-between gap-2">
+
+                                    <span class="font-medium text-sm">
+                                        SF-1046
+                                    </span>
+
+                                    <span class="rounded-full bg-ivory px-2.5 py-1 text-xs text-ink/60">
+                                        Pending
+                                    </span>
+
+                                </div>
+
+                                <div class="mt-3 flex items-center justify-between">
+
+                                    <div>
+                                        <p class="text-xs text-ink/45">Channel</p>
+                                        <p class="mt-1 text-sm text-ink/70">Counter</p>
+                                    </div>
+
+                                    <div class="text-right">
+                                        <p class="text-xs text-ink/45">Total</p>
+                                        <p class="mt-1 text-sm font-medium tabular-nums">
+                                            $12.00
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- Order 4 -->
+                            <article class="rounded-2xl border border-ink/10 p-3">
+
+                                <div class="flex items-center justify-between gap-2">
+
+                                    <span class="font-medium text-sm text-ink/40">
+                                        SF-1045
+                                    </span>
+
+                                    <span class="rounded-full bg-ivory px-2.5 py-1 text-xs text-ink/40">
+                                        Cancelled
+                                    </span>
+
+                                </div>
+
+                                <div class="mt-3 flex items-center justify-between">
+
+                                    <div>
+                                        <p class="text-xs text-ink/40">Channel</p>
+                                        <p class="mt-1 text-sm text-ink/40">Pickup</p>
+                                    </div>
+
+                                    <div class="text-right">
+                                        <p class="text-xs text-ink/40">Total</p>
+                                        <p class="mt-1 text-sm tabular-nums text-ink/40">
+                                            $5.40
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- =================================
+                         TABLET & DESKTOP UI
+                    ================================== -->
+
+                        <div class="mt-4 hidden md:block">
+
+                            <table class="w-full table-auto text-left text-sm">
+
+                                <caption class="sr-only">
+                                    Recent orders
+                                </caption>
+
+                                <thead class="text-xs uppercase tracking-wider text-ink/40">
+
+                                    <tr>
+
+                                        <th class="pb-3 pr-2 font-normal">
+                                            Order
+                                        </th>
+
+                                        <th class="pb-3 px-2 font-normal">
+                                            Channel
+                                        </th>
+
+                                        <th class="pb-3 px-2 font-normal">
+                                            Total
+                                        </th>
+
+                                        <th class="pb-3 pl-2 font-normal">
+                                            Status
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody class="divide-y divide-ink/10">
+
+                                    <!-- Order 1 -->
+                                    <tr>
+
+                                        <td class="py-4 pr-2 font-medium whitespace-nowrap">
+                                            SF-1048
+                                        </td>
+
+                                        <td class="px-2 py-4 text-ink/70">
+                                            Counter
+                                        </td>
+
+                                        <td class="px-2 py-4 tabular-nums whitespace-nowrap">
+                                            $34.00
+                                        </td>
+
+                                        <td class="py-4 pl-2">
+                                            <span
+                                                class="whitespace-nowrap rounded-full bg-sage/10 px-2.5 py-1.5 text-xs text-sage">
+                                                Completed
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+
+                                    <!-- Order 2 -->
+                                    <tr>
+
+                                        <td class="py-4 pr-2 font-medium whitespace-nowrap">
+                                            SF-1047
+                                        </td>
+
+                                        <td class="px-2 py-4 text-ink/70">
+                                            Pickup
+                                        </td>
+
+                                        <td class="px-2 py-4 tabular-nums whitespace-nowrap">
+                                            $17.30
+                                        </td>
+
+                                        <td class="py-4 pl-2">
+                                            <span
+                                                class="whitespace-nowrap rounded-full bg-sage/10 px-2.5 py-1.5 text-xs text-sage">
+                                                Completed
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+
+                                    <!-- Order 3 -->
+                                    <tr>
+
+                                        <td class="py-4 pr-2 font-medium whitespace-nowrap">
+                                            SF-1046
+                                        </td>
+
+                                        <td class="px-2 py-4 text-ink/70">
+                                            Counter
+                                        </td>
+
+                                        <td class="px-2 py-4 tabular-nums whitespace-nowrap">
+                                            $12.00
+                                        </td>
+
+                                        <td class="py-4 pl-2">
+                                            <span
+                                                class="whitespace-nowrap rounded-full bg-ivory px-2.5 py-1.5 text-xs text-ink/60">
+                                                Pending
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+
+                                    <!-- Order 4 -->
+                                    <tr>
+
+                                        <td class="py-4 pr-2 text-ink/40 whitespace-nowrap">
+                                            SF-1045
+                                        </td>
+
+                                        <td class="px-2 py-4 text-ink/40">
+                                            Pickup
+                                        </td>
+
+                                        <td class="px-2 py-4 tabular-nums text-ink/40 whitespace-nowrap">
+                                            $5.40
+                                        </td>
+
+                                        <td class="py-4 pl-2">
+                                            <span
+                                                class="whitespace-nowrap rounded-full bg-ivory px-2.5 py-1.5 text-xs text-ink/40">
+                                                Cancelled
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Needs Restock -->
+                    <section class="min-w-0 rounded-3xl border border-ink/10 bg-paper p-5 sm:p-6">
+
+                        <h2 class="font-serif text-2xl tracking-tight">
+                            Needs restock
+                        </h2>
+
+
+                        <ul id="low-stock-list" class="mt-4 divide-y divide-ink/10 text-sm">
+
+
+                            <!-- Product 1 -->
+                            <li class="flex items-center justify-between gap-3 py-3">
+
+                                <span>
+
+                                    <span class="block">
+                                        Heirloom tomatoes
+                                    </span>
+
+                                    <span class="text-ink/50">
+                                        Produce
+                                    </span>
+
+                                </span>
+
+                                <span class="text-sage tabular-nums">
+                                    2 left
+                                </span>
+
+                            </li>
+
+
+                            <!-- Product 2 -->
+                            <li class="flex items-center justify-between gap-3 py-3">
+
+                                <span>
+
+                                    <span class="block">
+                                        Rolled oats
+                                    </span>
+
+                                    <span class="text-ink/50">
+                                        Pantry
+                                    </span>
+
+                                </span>
+
+                                <span class="text-sage tabular-nums">
+                                    3 left
+                                </span>
+
+                            </li>
+
+
+                            <!-- Product 3 -->
+                            <li class="flex items-center justify-between gap-3 py-3">
+
+                                <span>
+
+                                    <span class="block">
+                                        Wildflower honey
+                                    </span>
+
+                                    <span class="text-ink/50">
+                                        Pantry
+                                    </span>
+
+                                </span>
+
+                                <span class="text-sage tabular-nums">
+                                    4 left
+                                </span>
+
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

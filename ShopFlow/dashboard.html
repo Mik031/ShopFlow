@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopFlow | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,600&family=Outfit:wght@340;420;520&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body class="min-h-screen bg-ivory font-sans text-ink ">
+
+    <div class="min-h-screen lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+
+        <!-- SIDEBAR -->
+        <aside class="bg-ink text-ivory p-3
+                 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:p-0">
+
+            <!-- LOGO HEADER -->
+            <div class="flex items-center justify-between px-3 py-3
+                    sm:px-5
+                    lg:px-6 lg:pt-8">
+
+                <a href="dashboard.html" class="flex shrink-0 items-center gap-3">
+
+                    <span
+                        class="grid size-9 shrink-0 place-items-center rounded-full bg-sage font-serif text-base text-ivory">
+                        S
+                    </span>
+
+                    <span>
+                        <span class="block font-serif text-xl leading-none tracking-tight">
+                            ShopFlow
+                        </span>
+
+                        <span class="mt-1 block text-xs text-ivory/60">
+                            Provisions desk
+                        </span>
+                    </span>
+
+                </a>
+
+                <span class="text-xs text-ivory/50 lg:hidden">
+                    Store admin
+                </span>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+            <nav class="grid grid-cols-4 gap-1 px-2 pb-3
+                    lg:mt-8 lg:flex lg:flex-col lg:gap-1 lg:px-4" aria-label="Main navigation">
+
+                <!-- Dashboard -->
+                <a href="dashboard.html" aria-current="page" class="flex min-w-0 items-center justify-center rounded-xl
+                      bg-ivory px-1 py-3 text-center text-xs text-ink
+                      lg:justify-start lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                    </svg>
+                    Dashboard
+                </a>
+
+                <!-- Overview -->
+                <a href="index.html" class="flex min-w-0 items-center justify-center rounded-xl
+                      px-1 py-3 text-center text-xs text-ivory/80
+                      hover:bg-ivory/10
+                      lg:justify-start lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <path d="M3.5 10.5 12 4l8.5 6.5" />
+                        <path d="M5.5 9.5V20h13V9.5" />
+                        <path d="M9 20v-6h6v6" />
+                    </svg>
+                    Overview
+                </a>
+
+                <!-- Products -->
+                <a href="products.html" class="flex min-w-0 items-center justify-center rounded-xl
+                      px-1 py-3 text-center text-xs text-ivory/80
+                      hover:bg-ivory/10
+                      lg:justify-start lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <path d="M4 8.5 12 4.5l8 4-8 4-8-4Z" />
+                        <path d="M4 8.5V16l8 4 8-4V8.5" />
+                        <path d="M12 12.5V20" />
+                    </svg>
+                    Products
+                </a>
+
+                <!-- Orders -->
+                <a href="orders.html" class="flex min-w-0 items-center justify-center rounded-xl
+                      px-1 py-3 text-center text-xs text-ivory/80
+                      hover:bg-ivory/10
+                      lg:justify-start lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <path d="M7 3.5h10V20l-2.2-1.4-2.3 1.4-2.3-1.4L8 20l-1-0.8V3.5Z" />
+                        <path d="M9.5 8h5M9.5 12h5" />
+                    </svg>
+                    Orders
+                </a>
+
+            </nav>
+
+
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="mt-auto hidden px-7 pb-8 lg:block">
+
+                <div class="border-t border-ivory/10 pt-5">
+
+                    <p class="text-xs leading-relaxed text-ivory/50">
+                        Catalog, stock, and orders for a single shop counter.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- MAIN CONTENT -->
+        <main class="min-w-0 px-4 py-6 sm:px-6 md:px-8 lg:px-10 lg:py-8">
+
+            <!-- HEADER -->
+            <header class="flex flex-wrap items-start justify-between gap-4">
+
+                <div>
+                    <p class="text-xs uppercase tracking-[0.18em] text-ink/45">
+                        Store management
+                    </p>
+
+                    <h1 class="mt-2 font-serif text-3xl tracking-tight sm:text-4xl">
+                        Dashboard
+                    </h1>
+
+                    <p class="mt-2 max-w-lg text-sm leading-relaxed text-ink/60">
+                        Welcome back. Here's what's happening with your shop today.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden text-right sm:block">
+                        <p class="text-sm font-medium">Store Admin</p>
+                        <p class="text-xs text-ink/50">Administrator</p>
+                    </div>
+
+                    <div class="grid size-10 place-items-center rounded-full bg-sage text-sm text-white">
+                        SA
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- DATE AND QUICK ACTIONS -->
+            <section class="mt-7 flex flex-wrap items-center justify-between gap-3">
+
+                <p class="text-sm text-ink/55">
+                    Tuesday, 15 December 2026
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+
+                    <a href="products.html"
+                        class="rounded-full border border-ink/15 bg-paper px-4 py-2 text-xs font-medium transition hover:bg-white sm:text-sm">
+                        + Add product
+                    </a>
+
+                    <a href="orders.html"
+                        class="rounded-full bg-ink px-4 py-2 text-xs font-medium text-ivory transition hover:bg-sage sm:text-sm">
+                        + New order
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5" aria-label="Store statistics">
+
+                <!-- PRODUCTS -->
+                <article class="rounded-3xl border border-ink/10 bg-paper p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-xs uppercase tracking-wider text-ink/45">
+                            Products
+                        </h2>
+
+                        <span class="grid size-8 place-items-center rounded-full bg-ivory text-sage">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6">
+                                <path d="M4 8.5 12 4.5l8 4-8 4-8-4Z" />
+                                <path d="M4 8.5V16l8 4 8-4V8.5" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <p class="mt-5 font-serif text-3xl tabular-nums sm:text-4xl">
+                        8
+                    </p>
+
+                    <p class="mt-2 text-xs text-ink/50">
+                        In the catalog
+                    </p>
+                </article>
+
+
+                <!-- INVENTORY -->
+                <article class="rounded-3xl border border-ink/10 bg-paper p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-xs uppercase tracking-wider text-ink/45">
+                            Inventory
+                        </h2>
+
+                        <span class="grid size-8 place-items-center rounded-full bg-ivory text-sage">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6">
+                                <path d="M4 7h16M6 7V4h12v3M6 7v13h12V7" />
+                                <path d="M9 11h6" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <p class="mt-5 font-serif text-3xl tabular-nums sm:text-4xl">
+                        $1,703
+                    </p>
+
+                    <p class="mt-2 text-xs text-ink/50">
+                        Value on hand
+                    </p>
+                </article>
+
+
+                <!-- ORDERS -->
+                <article class="rounded-3xl border border-ink/10 bg-paper p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-xs uppercase tracking-wider text-ink/45">
+                            Orders
+                        </h2>
+
+                        <span class="grid size-8 place-items-center rounded-full bg-ivory text-sage">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6">
+                                <path d="M7 3.5h10V20l-2.2-1.4-2.3 1.4-2.3-1.4L8 20l-1-0.8V3.5Z" />
+                                <path d="M9.5 8h5M9.5 12h5" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <p class="mt-5 font-serif text-3xl tabular-nums sm:text-4xl">
+                        4
+                    </p>
+
+                    <p class="mt-2 text-xs text-ink/50">
+                        Placed today
+                    </p>
+                </article>
+
+
+                <!-- REVENUE -->
+                <article class="rounded-3xl border border-ink/10 bg-paper p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-xs uppercase tracking-wider text-ink/45">
+                            Revenue
+                        </h2>
+
+                        <span class="grid size-8 place-items-center rounded-full bg-ivory text-sage">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6">
+                                <path d="M12 3v18M16.5 7H9.8a2.8 2.8 0 0 0 0 5.6h4.4a2.8 2.8 0 0 1 0 5.6H7" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <p class="mt-5 font-serif text-3xl tabular-nums sm:text-4xl">
+                        $51.30
+                    </p>
+
+                    <p class="mt-2 text-xs text-ink/50">
+                        Completed orders
+                    </p>
+                </article>
+
+
+                <!-- LOW STOCK -->
+                <article class="col-span-2 rounded-3xl border border-sage/30 bg-paper p-4 sm:col-span-1 sm:p-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-xs uppercase tracking-wider text-sage">
+                            Low stock
+                        </h2>
+
+                        <span class="grid size-8 place-items-center rounded-full bg-sage/10 text-sage">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6">
+                                <path d="M12 3 22 20H2L12 3Z" />
+                                <path d="M12 9v5M12 17h.01" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <p class="mt-5 font-serif text-3xl tabular-nums text-sage sm:text-4xl">
+                        3
+                    </p>
+
+                    <p class="mt-2 text-xs text-ink/50">
+                        At or below 5
+                    </p>
+                </article>
+
+            </section>
+
+
+            <!-- MAIN DASHBOARD GRID -->
+            <section class="mt-6 grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(16rem,0.7fr)]">
+
+
+                <!-- SALES OVERVIEW -->
+                <article class="min-w-0 rounded-3xl border border-ink/10 bg-paper p-5 sm:p-6">
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.15em] text-ink/45">
+                                Performance
+                            </p>
+
+                            <h2 class="mt-2 font-serif text-2xl tracking-tight">
+                                Sales overview
+                            </h2>
+                        </div>
+
+                        <span class="rounded-full bg-ivory px-3 py-1.5 text-xs text-ink/60">
+                            This week
+                        </span>
+
+                    </div>
+
+
+                    <!-- SALES TOTAL -->
+                    <div class="mt-6 flex flex-wrap items-end justify-between gap-3">
+
+                        <div>
+                            <p class="text-xs text-ink/50">
+                                Total sales
+                            </p>
+
+                            <p class="mt-1 font-serif text-3xl tabular-nums sm:text-4xl">
+                                $286.50
+                            </p>
+                        </div>
+
+                        <p class="text-xs text-sage">
+                            Weekly sample data
+                        </p>
+
+                    </div>
+
+
+                    <!-- SIMPLE BAR CHART -->
+                    <div class="mt-8 grid h-44 grid-cols-7 items-end gap-2 sm:gap-4">
+
+                        <div class="flex h-full flex-col items-center justify-end gap-2">
+                            <div class="flex w-full flex-1 items-end">
+                                <div class="w-full rounded-t-lg bg-sage/25" style="height: 45%"></div>
+                            </div>
+                            <span class="text-xs text-ink/45">Mon</span>
+                        </div>
+
+                        <div class="flex h-full flex-col items-center justify-end gap-2">
+                            <div class="flex w-full flex-1 items-end">
+                                <div class="w-full rounded-t-lg bg-sage/40" style="height: 65%"></div>
+                            </div>
+                            <span class="text-xs text-ink/45">Tue</span>
+                        </div>
+
+                        <div class="flex h-full flex-col items-center justify-end gap-2">
+                            <div class="flex w-full flex-1 items-end">
+                                <div class="w-full rounded-t-lg bg-sage/25" style="height: 35%"></div>
+                            </div>
+                            <span class="text-xs text-ink/45">Wed</span>
+                        </div>
+
+                        <div class="flex h-full flex-col items-center justify-end gap-2">
+                            <div class="flex w-full flex-1 items-end">
+                                <div class="w-full rounded-t-lg bg-sage/50" style="height: 80%"></div>
+                            </div>
+                            <span class="text-xs text-ink/45">Thu</span>
+                        </div>
+
+                        <div class="flex h-full flex-col items-center justify-end gap-2">
+                            <div class="flex w-full flex-1 items-end">
+                                <div class="w-full rounded-t-lg bg-sage/30" style="height: 55%"></div>
+                            </div>
+                            <span class="text-xs text-ink/45">Fri</span>
+                        </div>
+
+                        <div class="flex h-full flex-col items-center justify-end gap-2">
+                            <div class="flex w-full flex-1 items-end">
+                                <div class="w-full rounded-t-lg bg-sage" style="height: 95%"></div>
+                            </div>
+                            <span class="text-xs text-ink/45">Sat</span>
+                        </div>
+
+                        <div class="flex h-full flex-col items-center justify-end gap-2">
+                            <div class="flex w-full flex-1 items-end">
+                                <div class="w-full rounded-t-lg bg-sage/20" style="height: 25%"></div>
+                            </div>
+                            <span class="text-xs text-ink/45">Sun</span>
+                        </div>
+
+                    </div>
+
+                    <p class="mt-5 border-t border-ink/10 pt-4 text-xs leading-relaxed text-ink/45">
+                        Illustrative sales data for the dashboard layout. Connect this chart to your sales records
+                        later.
+                    </p>
+
+                </article>
+
+
+                <!-- LOW STOCK PRODUCTS -->
+                <article class="min-w-0 rounded-3xl border border-ink/10 bg-paper p-5 sm:p-6">
+
+                    <div class="flex items-center justify-between gap-3">
+
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.15em] text-ink/45">
+                                Inventory
+                            </p>
+
+                            <h2 class="mt-2 font-serif text-2xl tracking-tight">
+                                Needs restock
+                            </h2>
+                        </div>
+
+                        <a href="products.html" class="text-xs text-sage underline underline-offset-4">
+                            View all
+                        </a>
+
+                    </div>
+
+
+                    <ul class="mt-5 divide-y divide-ink/10">
+
+                        <li class="flex items-center justify-between gap-3 py-4">
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-medium">
+                                    Heirloom tomatoes
+                                </p>
+                                <p class="mt-1 text-xs text-ink/45">
+                                    Produce
+                                </p>
+                            </div>
+
+                            <span class="shrink-0 rounded-full bg-sage/10 px-3 py-1.5 text-xs text-sage">
+                                2 left
+                            </span>
+                        </li>
+
+
+                        <li class="flex items-center justify-between gap-3 py-4">
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-medium">
+                                    Rolled oats
+                                </p>
+                                <p class="mt-1 text-xs text-ink/45">
+                                    Pantry
+                                </p>
+                            </div>
+
+                            <span class="shrink-0 rounded-full bg-sage/10 px-3 py-1.5 text-xs text-sage">
+                                3 left
+                            </span>
+                        </li>
+
+
+                        <li class="flex items-center justify-between gap-3 py-4">
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-medium">
+                                    Wildflower honey
+                                </p>
+                                <p class="mt-1 text-xs text-ink/45">
+                                    Pantry
+                                </p>
+                            </div>
+
+                            <span class="shrink-0 rounded-full bg-sage/10 px-3 py-1.5 text-xs text-sage">
+                                4 left
+                            </span>
+                        </li>
+
+                    </ul>
+
+                    <a href="products.html"
+                        class="mt-3 block rounded-full border border-ink/15 px-4 py-2.5 text-center text-sm transition hover:bg-ivory">
+                        Manage inventory
+                    </a>
+
+                </article>
+
+            </section>
+
+
+            <!-- RECENT ORDERS -->
+            <section class="mt-6 rounded-3xl border border-ink/10 bg-paper p-5 sm:p-6">
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.15em] text-ink/45">
+                            Transactions
+                        </p>
+
+                        <h2 class="mt-2 font-serif text-2xl tracking-tight">
+                            Recent orders
+                        </h2>
+                    </div>
+
+                    <a href="orders.html" class="text-sm text-sage underline underline-offset-4">
+                        View all orders
+                    </a>
+
+                </div>
+
+
+                <!-- RESPONSIVE TABLE -->
+                <div class="mt-5">
+
+                    <table class="w-full text-left text-sm">
+
+                        <!-- Table Header -->
+                        <thead class="border-b border-ink/10 text-xs uppercase tracking-wider text-ink/40">
+                            <tr>
+                                <th class="pb-4 font-normal">Order ID</th>
+
+                                <!-- Hidden on mobile -->
+                                <th class="hidden pb-4 font-normal md:table-cell">
+                                    Channel
+                                </th>
+
+                                <th class="hidden pb-4 font-normal md:table-cell">
+                                    Date
+                                </th>
+
+                                <th class="pb-4 font-normal">Total</th>
+
+                                <th class="pb-4 font-normal">Status</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Table Body -->
+                        <tbody class="divide-y divide-ink/10">
+
+                            <tr>
+                                <td class="py-4 pr-2 font-medium">SF-1048</td>
+
+                                <td class="hidden py-4 pr-2 text-ink/60 md:table-cell">
+                                    Counter
+                                </td>
+
+                                <td class="hidden py-4 pr-2 text-ink/60 md:table-cell">
+                                    Today
+                                </td>
+
+                                <td class="py-4 pr-2 tabular-nums">$34.00</td>
+
+                                <td class="py-4">
+                                    <span class="rounded-full bg-sage/10 px-2.5 py-1.5 text-xs text-sage">
+                                        Completed
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="py-4 pr-2 font-medium">SF-1047</td>
+
+                                <td class="hidden py-4 pr-2 text-ink/60 md:table-cell">
+                                    Pickup
+                                </td>
+
+                                <td class="hidden py-4 pr-2 text-ink/60 md:table-cell">
+                                    Today
+                                </td>
+
+                                <td class="py-4 pr-2 tabular-nums">$17.30</td>
+
+                                <td class="py-4">
+                                    <span class="rounded-full bg-sage/10 px-2.5 py-1.5 text-xs text-sage">
+                                        Completed
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="py-4 pr-2 font-medium">SF-1046</td>
+
+                                <td class="hidden py-4 pr-2 text-ink/60 md:table-cell">
+                                    Counter
+                                </td>
+
+                                <td class="hidden py-4 pr-2 text-ink/60 md:table-cell">
+                                    Today
+                                </td>
+
+                                <td class="py-4 pr-2 tabular-nums">$12.00</td>
+
+                                <td class="py-4">
+                                    <span class="rounded-full bg-ivory px-2.5 py-1.5 text-xs text-ink/60">
+                                        Pending
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="py-4 pr-2 font-medium text-ink/40">SF-1045</td>
+
+                                <td class="hidden py-4 pr-2 text-ink/40 md:table-cell">
+                                    Pickup
+                                </td>
+
+                                <td class="hidden py-4 pr-2 text-ink/40 md:table-cell">
+                                    Today
+                                </td>
+
+                                <td class="py-4 pr-2 tabular-nums text-ink/40">$5.40</td>
+
+                                <td class="py-4">
+                                    <span class="rounded-full bg-ivory px-2.5 py-1.5 text-xs text-ink/40">
+                                        Cancelled
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="mt-8 border-t border-ink/10 py-5">
+                <p class="text-center text-xs text-ink/40">
+                    ShopFlow · Store management dashboard
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+    <script type="module" src="./src/js/app.js"></script>
+</body>
+
+</html>

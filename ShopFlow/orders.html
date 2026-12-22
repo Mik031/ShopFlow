@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopFlow | Orders</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,600&family=Outfit:wght@340;420;520&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body class="min-h-screen bg-ivory font-sans text-ink antialiased">
+
+    <div class="min-h-screen lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+
+        <!-- SIDEBAR -->
+        <aside class="bg-ink text-ivory lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+
+            <!-- Logo -->
+            <div class="flex items-center justify-between px-5 py-5 lg:px-6 lg:pt-8">
+
+                <a href="dashboard.html" class="flex items-center gap-3">
+
+                    <span class="grid size-9 place-items-center rounded-full bg-sage font-serif text-base text-ivory">
+                        S
+                    </span>
+
+                    <span>
+                        <span class="block font-serif text-xl leading-none tracking-tight">
+                            ShopFlow
+                        </span>
+
+                        <span class="mt-1 block text-xs text-ivory/60">
+                            Provisions desk
+                        </span>
+                    </span>
+
+                </a>
+
+                <span class="text-xs text-ivory/50 lg:hidden">
+                    Store admin
+                </span>
+
+            </div>
+
+            <!-- Navigation -->
+            <nav class="grid grid-cols-4 gap-1 px-2 pb-4 lg:mt-8 lg:flex lg:flex-col lg:gap-1 lg:px-4"
+                aria-label="Main navigation">
+
+                <!-- Dashboard -->
+                <a href="dashboard.html"
+                    class="flex min-w-0 items-center justify-center rounded-xl px-1 py-3 text-center text-xs text-ivory/80 transition hover:bg-ivory/10 lg:justify-start lg:gap-3 lg:rounded-2xl lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                    </svg>
+
+                    Dashboard
+                </a>
+
+                <!-- Overview -->
+                <a href="index.html"
+                    class="flex min-w-0 items-center justify-center rounded-xl px-1 py-3 text-center text-xs text-ivory/80 transition hover:bg-ivory/10 lg:justify-start lg:gap-3 lg:rounded-2xl lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <path d="M3.5 10.5 12 4l8.5 6.5" />
+                        <path d="M5.5 9.5V20h13V9.5" />
+                        <path d="M9 20v-6h6v6" />
+                    </svg>
+
+                    Overview
+                </a>
+
+                <!-- Products -->
+                <a href="products.html"
+                    class="flex min-w-0 items-center justify-center rounded-xl px-1 py-3 text-center text-xs text-ivory/80 transition hover:bg-ivory/10 lg:justify-start lg:gap-3 lg:rounded-2xl lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linejoin="round">
+                        <path d="M4 8.5 12 4.5l8 4-8 4-8-4Z" />
+                        <path d="M4 8.5V16l8 4 8-4V8.5" />
+                        <path d="M12 12.5V20" />
+                    </svg>
+
+                    Products
+                </a>
+
+                <!-- Orders - Active -->
+                <a href="orders.html" aria-current="page"
+                    class="flex min-w-0 items-center justify-center rounded-xl bg-ivory px-1 py-3 text-center text-xs text-ink lg:justify-start lg:gap-3 lg:rounded-2xl lg:px-3 lg:py-2.5 lg:text-sm">
+
+                    <svg class="hidden size-4 shrink-0 lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linejoin="round">
+                        <path d="M7 3.5h10V20l-2.2-1.4-2.3 1.4-2.3-1.4L8 20l-1-0.8V3.5Z" />
+                        <path d="M9.5 8h5M9.5 12h5" />
+                    </svg>
+
+                    Orders
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="mt-auto hidden px-7 pb-8 lg:block">
+                <div class="border-t border-ivory/10 pt-5">
+                    <p class="text-xs leading-relaxed text-ivory/50">
+                        Catalog, stock, and orders for a single shop counter.
+                    </p>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+
+            <!-- Page Header -->
+            <header>
+                <p class="text-xs uppercase tracking-[0.18em] text-ink/45">
+                    Counter
+                </p>
+
+                <h1 class="mt-2 font-serif text-4xl tracking-tight">
+                    Orders
+                </h1>
+
+                <p class="mt-3 text-sm text-ink/60">
+                    Manage orders, track sales, and create new transactions.
+                </p>
+            </header>
+
+
+            <!-- ORDER BOOK + NEW ORDER -->
+            <div class="mt-8 grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_18.5rem]">
+
+                <!-- ORDER BOOK -->
+                <section class="min-w-0 overflow-hidden rounded-3xl border border-ink/10 bg-paper">
+
+                    <!-- Header -->
+                    <div class="flex flex-wrap items-baseline justify-between gap-3 px-5 pt-5 sm:px-6">
+
+                        <h2 class="font-serif text-2xl tracking-tight">
+                            Order book
+                        </h2>
+
+                        <p class="text-sm text-ink/50">
+                            Completed revenue
+                            <span id="completed-revenue" class="font-medium text-ink">
+                                $51.30
+                            </span>
+                        </p>
+
+                    </div>
+
+
+                    <!-- =================================
+                     MOBILE ORDER CARDS
+                ================================== -->
+
+                    <div id="mobile-order-list" class="space-y-3 p-3 sm:hidden">
+
+                        <!-- Order 1048 -->
+                        <article data-id="SF-1048" data-status="completed" data-total="34"
+                            class="rounded-2xl border border-ink/10 bg-ivory/50 p-4">
+
+                            <div class="flex items-start justify-between gap-3">
+
+                                <div>
+                                    <h3 class="font-medium">SF-1048</h3>
+                                    <p class="mt-1 text-xs text-ink/45">Counter</p>
+                                </div>
+
+                                <span class="shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-xs text-green-800">
+                                    Completed
+                                </span>
+
+                            </div>
+
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+
+                                <div>
+                                    <p class="text-xs text-ink/45">Items</p>
+                                    <p class="mt-1 text-sm">Olive oil, coffee</p>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs text-ink/45">Total</p>
+                                    <p class="mt-1 text-sm font-medium tabular-nums">$34.00</p>
+                                </div>
+
+                            </div>
+
+                            <div class="mt-4 border-t border-ink/10 pt-3 text-right">
+                                <span class="text-xs text-ink/40">No action required</span>
+                            </div>
+
+                        </article>
+
+
+                        <!-- Order 1047 -->
+                        <article data-id="SF-1047" data-status="completed" data-total="17.3"
+                            class="rounded-2xl border border-ink/10 bg-ivory/50 p-4">
+
+                            <div class="flex items-start justify-between gap-3">
+
+                                <div>
+                                    <h3 class="font-medium">SF-1047</h3>
+                                    <p class="mt-1 text-xs text-ink/45">Pickup</p>
+                                </div>
+
+                                <span class="shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-xs text-green-800">
+                                    Completed
+                                </span>
+
+                            </div>
+
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+
+                                <div>
+                                    <p class="text-xs text-ink/45">Items</p>
+                                    <p class="mt-1 text-sm">Honey, tomatoes</p>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs text-ink/45">Total</p>
+                                    <p class="mt-1 text-sm font-medium tabular-nums">$17.30</p>
+                                </div>
+
+                            </div>
+
+                            <div class="mt-4 border-t border-ink/10 pt-3 text-right">
+                                <span class="text-xs text-ink/40">No action required</span>
+                            </div>
+
+                        </article>
+
+
+                        <!-- Order 1046 -->
+                        <article data-id="SF-1046" data-status="pending" data-total="12"
+                            class="rounded-2xl border border-ink/10 bg-ivory/50 p-4">
+
+                            <div class="flex items-start justify-between gap-3">
+
+                                <div>
+                                    <h3 class="font-medium">SF-1046</h3>
+                                    <p class="mt-1 text-xs text-ink/45">Counter</p>
+                                </div>
+
+                                <span class="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-xs text-amber-800">
+                                    Pending
+                                </span>
+
+                            </div>
+
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+
+                                <div>
+                                    <p class="text-xs text-ink/45">Items</p>
+                                    <p class="mt-1 text-sm">Sourdough ×2</p>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs text-ink/45">Total</p>
+                                    <p class="mt-1 text-sm font-medium tabular-nums">$12.00</p>
+                                </div>
+
+                            </div>
+
+                            <div class="mt-4 flex justify-end border-t border-ink/10 pt-3">
+
+                                <button type="button" data-action="cancel" data-id="SF-1046"
+                                    class="text-sm text-red-600 transition hover:text-red-800">
+                                    Cancel order
+                                </button>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- Order 1045 -->
+                        <article data-id="SF-1045" data-status="cancelled" data-total="5.4"
+                            class="rounded-2xl border border-ink/10 bg-ivory/50 p-4">
+
+                            <div class="flex items-start justify-between gap-3">
+
+                                <div>
+                                    <h3 class="font-medium text-ink/40">SF-1045</h3>
+                                    <p class="mt-1 text-xs text-ink/40">Pickup</p>
+                                </div>
+
+                                <span class="shrink-0 rounded-full bg-red-100 px-2.5 py-1 text-xs text-red-700">
+                                    Cancelled
+                                </span>
+
+                            </div>
+
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+
+                                <div>
+                                    <p class="text-xs text-ink/45">Items</p>
+                                    <p class="mt-1 text-sm text-ink/40">Rolled oats</p>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs text-ink/45">Total</p>
+                                    <p class="mt-1 text-sm text-ink/40 tabular-nums">$5.40</p>
+                                </div>
+
+                            </div>
+
+                            <div class="mt-4 border-t border-ink/10 pt-3 text-right">
+                                <span class="text-xs text-ink/40">Order cancelled</span>
+                            </div>
+
+                        </article>
+
+                        <!-- Mobile Empty State -->
+                        <div id="mobile-orders-empty" class="hidden px-4 py-12 text-center text-sm text-ink/50">
+                            No orders yet.
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                     TABLET AND DESKTOP TABLE
+                ================================== -->
+
+                    <div class="mt-2 hidden sm:block">
+
+                        <table class="w-full text-left text-sm">
+
+                            <caption class="sr-only">
+                                Order history and order status
+                            </caption>
+
+                            <thead class="text-xs uppercase tracking-[0.14em] text-ink/40">
+
+                                <tr>
+                                    <th class="px-5 py-4 font-normal sm:px-6">Order</th>
+                                    <th class="px-3 py-4 font-normal">Items</th>
+                                    <th class="px-3 py-4 font-normal">Total</th>
+                                    <th class="px-3 py-4 font-normal">Status</th>
+                                    <th class="px-5 py-4 text-right font-normal sm:px-6">Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="order-list" class="divide-y divide-ink/10">
+
+                                <!-- Order 1048 -->
+                                <tr data-id="SF-1048" data-status="completed" data-total="34">
+
+                                    <td class="px-5 py-4 sm:px-6">
+                                        <span class="block">SF-1048</span>
+                                        <span class="text-xs text-ink/45">Counter</span>
+                                    </td>
+
+                                    <td class="px-3 py-4 text-ink/70">
+                                        Olive oil, coffee
+                                    </td>
+
+                                    <td class="px-3 py-4 tabular-nums">$34.00</td>
+
+                                    <td class="px-3 py-4">
+                                        <span class="rounded-full bg-green-100 px-2.5 py-1 text-xs text-green-800">
+                                            Completed
+                                        </span>
+                                    </td>
+
+                                    <td class="px-5 py-4 text-right text-ink/30 sm:px-6">—</td>
+
+                                </tr>
+
+
+                                <!-- Order 1047 -->
+                                <tr data-id="SF-1047" data-status="completed" data-total="17.3">
+
+                                    <td class="px-5 py-4 sm:px-6">
+                                        <span class="block">SF-1047</span>
+                                        <span class="text-xs text-ink/45">Pickup</span>
+                                    </td>
+
+                                    <td class="px-3 py-4 text-ink/70">
+                                        Honey, tomatoes
+                                    </td>
+
+                                    <td class="px-3 py-4 tabular-nums">$17.30</td>
+
+                                    <td class="px-3 py-4">
+                                        <span class="rounded-full bg-green-100 px-2.5 py-1 text-xs text-green-800">
+                                            Completed
+                                        </span>
+                                    </td>
+
+                                    <td class="px-5 py-4 text-right text-ink/30 sm:px-6">—</td>
+
+                                </tr>
+
+
+                                <!-- Order 1046 -->
+                                <tr data-id="SF-1046" data-status="pending" data-total="12">
+
+                                    <td class="px-5 py-4 sm:px-6">
+                                        <span class="block">SF-1046</span>
+                                        <span class="text-xs text-ink/45">Counter</span>
+                                    </td>
+
+                                    <td class="px-3 py-4 text-ink/70">
+                                        Sourdough ×2
+                                    </td>
+
+                                    <td class="px-3 py-4 tabular-nums">$12.00</td>
+
+                                    <td class="px-3 py-4">
+                                        <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs text-amber-800">
+                                            Pending
+                                        </span>
+                                    </td>
+
+                                    <td class="px-5 py-4 text-right sm:px-6">
+                                        <button type="button" data-action="cancel" data-id="SF-1046"
+                                            class="text-ink/70 transition hover:text-red-600">
+                                            Cancel
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+
+                                <!-- Order 1045 -->
+                                <tr data-id="SF-1045" data-status="cancelled" data-total="5.4">
+
+                                    <td class="px-5 py-4 text-ink/40 sm:px-6">
+                                        <span class="block">SF-1045</span>
+                                        <span class="text-xs">Pickup</span>
+                                    </td>
+
+                                    <td class="px-3 py-4 text-ink/40">
+                                        Rolled oats
+                                    </td>
+
+                                    <td class="px-3 py-4 tabular-nums text-ink/40">
+                                        $5.40
+                                    </td>
+
+                                    <td class="px-3 py-4">
+                                        <span class="rounded-full bg-red-100 px-2.5 py-1 text-xs text-red-700">
+                                            Cancelled
+                                        </span>
+                                    </td>
+
+                                    <td class="px-5 py-4 text-right text-ink/30 sm:px-6">—</td>
+
+                                </tr>
+
+
+                                <!-- Desktop Empty State -->
+                                <tr id="orders-empty" class="hidden">
+
+                                    <td colspan="5" class="px-5 py-16 text-center text-ink/50">
+                                        No orders yet.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NEW ORDER / CART -->
+                <form id="order-form" class="rounded-3xl border border-ink/10 bg-paper p-5 lg:sticky lg:top-8">
+
+                    <h2 class="font-serif text-2xl tracking-tight">
+                        New order
+                    </h2>
+
+
+                    <!-- Order Channel -->
+                    <label for="order-channel" class="mt-5 block text-xs uppercase tracking-[0.14em] text-ink/45">
+                        Channel
+                    </label>
+
+                    <select id="order-channel" name="channel"
+                        class="mt-2 w-full rounded-2xl border border-ink/10 bg-ivory px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-sage/30">
+
+                        <option value="Counter">Counter</option>
+                        <option value="Pickup">Pickup</option>
+
+                    </select>
+
+
+                    <!-- Product Selection -->
+                    <label for="product-select" class="mt-5 block text-xs uppercase tracking-[0.14em] text-ink/45">
+                        Add product
+                    </label>
+
+                    <div class="mt-2 flex gap-2">
+
+                        <select id="product-select"
+                            class="min-w-0 flex-1 rounded-2xl border border-ink/10 bg-ivory px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-sage/30">
+                            <option value="">Select a product</option>
+                        </select>
+
+                        <button type="button" id="add-product"
+                            class="shrink-0 rounded-2xl bg-ink px-4 py-2.5 text-sm text-ivory transition hover:bg-sage">
+                            Add
+                        </button>
+
+                    </div>
+
+
+                    <!-- Shopping Cart -->
+                    <ul id="cart-list" class="mt-5 divide-y divide-ink/10 text-sm">
+
+                        <li id="cart-empty" class="py-6 text-center text-ink/50">
+                            Cart is empty.
+                        </li>
+
+                    </ul>
+
+
+                    <!-- Cart Error -->
+                    <p id="cart-error" class="mt-3 hidden text-sm text-red-600" role="alert"></p>
+
+
+                    <!-- Order Summary -->
+                    <dl class="mt-4 space-y-2 text-sm">
+
+                        <div class="flex justify-between text-ink/60">
+                            <dt>Subtotal</dt>
+                            <dd id="cart-subtotal" class="tabular-nums text-ink">$30.00</dd>
+                        </div>
+
+                        <div class="flex justify-between border-t border-ink/10 pt-2 font-medium">
+                            <dt>Total</dt>
+                            <dd id="cart-total" class="tabular-nums">$30.00</dd>
+                        </div>
+
+                    </dl>
+
+
+                    <!-- Place Order -->
+                    <button type="submit" id="place-order"
+                        class="mt-5 w-full rounded-full bg-sage py-3 text-sm text-ivory transition hover:bg-ink">
+                        Place order
+                    </button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- CANCEL ORDER DIALOG -->
+    <dialog id="cancel-dialog"
+        class="m-auto w-[min(calc(100vw-2rem),24rem)] rounded-3xl border-0 bg-paper p-6 text-ink shadow-2xl backdrop:bg-ink/40">
+
+        <h2 class="font-serif text-3xl tracking-tight">
+            Cancel order
+        </h2>
+
+        <p class="mt-3 text-sm leading-relaxed text-ink/65">
+            Are you sure you want to cancel this order?
+        </p>
+
+        <div class="mt-6 flex justify-end gap-2">
+
+            <button type="button" id="keep-order" class="rounded-full px-4 py-2.5 text-sm transition hover:bg-ivory">
+                Keep order
+            </button>
+
+            <button type="button" id="confirm-cancel"
+                class="rounded-full bg-ink px-4 py-2.5 text-sm text-ivory transition hover:bg-sage">
+                Cancel order
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- JavaScript -->
+    <script type="module" src="./src/js/orders.js"></script>
+
+</body>
+
+</html>

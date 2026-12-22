@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* =================================
+   1. THEME
+================================= */
+
+@theme {
+    --color-ivory: #F3EFE6;
+    --color-paper: #FBF9F5;
+    --color-ink: #1B1916;
+    --color-sage: #2C5A40;
+
+    --font-sans: "Outfit", sans-serif;
+    --font-serif: "Fraunces", serif;
+}
+
+/* =================================
+   2. GLOBAL STYLES
+================================= */
+
+@layer base {
+    body {
+        @apply min-h-screen bg-ivory font-sans text-ink antialiased;
+    }
+}
+
+/* =================================
+   3. SHARED COMPONENTS
+================================= */
+
+@layer components {
+    .sidebar-link {
+        @apply flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-ivory/80;
+    }
+
+    .sidebar-link:hover {
+        @apply bg-ivory/10;
+    }
+
+    .sidebar-link.active {
+        @apply bg-ivory text-ink;
+    }
+}
+
+/* =================================
+   4. OVERVIEW PAGE
+================================= */
+
+@layer components {
+    .overview-card {
+        @apply rounded-3xl border border-ink/10 bg-paper p-5;
+    }
+}
+
+/* =================================
+   5. PRODUCTS PAGE
+================================= */
+
+@layer components {
+    .product-input {
+        @apply w-full rounded-2xl border border-ink/10 bg-paper px-4 py-3 outline-none;
+    }
+}
+
+/* =================================
+   6. ORDERS PAGE
+================================= */
+
+@layer components {
+    .order-card {
+        @apply rounded-3xl border border-ink/10 bg-paper p-5;
+    }
+}
